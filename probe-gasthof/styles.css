@@ -158,7 +158,7 @@ p { text-wrap: pretty; }
 .site-header.is-scrolled::before { opacity: 1; }
 .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--header-h); }
 
-.brand { display: inline-flex; align-items: center; gap: 0.65rem; min-width: 0; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; min-width: 0; min-height: 44px; text-decoration: none; }
 .brand__logo { width: 42px; height: 42px; border-radius: 8px; flex: none; }
 .brand__mark {
   flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem;
@@ -318,7 +318,7 @@ body[data-nav-open]::before {
 }
 .menu-nav::-webkit-scrollbar { display: none; }
 .chip {
-  flex: none; padding: 0.55rem 1rem; border-radius: var(--radius-pill);
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1rem; border-radius: var(--radius-pill);
   border: 1.5px solid var(--c-line); background: var(--c-card);
   font-weight: 700; font-size: 0.88rem; white-space: nowrap; text-decoration: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -377,7 +377,7 @@ body[data-nav-open]::before {
   background: color-mix(in srgb, var(--c-accent) 16%, transparent);
 }
 .hours__badge {
-  font-size: 0.62rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--c-on-accent); background: var(--c-accent); padding: 0.15rem 0.5rem; border-radius: var(--radius-pill);
 }
 .contact { font-style: normal; margin: 1.4rem 0 1.6rem; display: grid; gap: 1rem; }
@@ -424,6 +424,9 @@ body[data-nav-open]::before {
   padding-block: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--c-on-dark) 14%, transparent); font-size: var(--fs-small);
 }
 .site-footer__legal { display: flex !important; gap: 1.5rem !important; }
+/* Tippflächen im Fuß mindestens 44 px hoch (vorher 17–21 px, im Emulator gemessen). */
+.site-footer__nav ul { gap: 0; }
+.site-footer__nav a, .site-footer__legal a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer__disclaimer {
   padding: 1.2rem var(--container-pad) calc(5.5rem + env(safe-area-inset-bottom)); margin-inline: auto; max-width: 64rem;
   font-size: 0.78rem; line-height: 1.55; text-align: center; color: color-mix(in srgb, var(--c-on-dark) 52%, var(--c-primary));
@@ -440,7 +443,8 @@ body[data-nav-open]::before {
 .demo-ribbon__text { margin: 0; }
 .demo-ribbon__fuer { display: none; }
 @media (min-width: 48em) { .demo-ribbon__fuer { display: inline; } }
-.demo-ribbon__link { color: color-mix(in srgb, var(--c-accent) 75%, #fff); font-weight: 700; text-underline-offset: 2px; white-space: nowrap; }
+/* Größere Tippfläche per Padding, negativer Rand hält die Zeilenhöhe gleich. */
+.demo-ribbon__link { display: inline-block; padding: 0.85rem 0.4rem; margin: -0.85rem 0; color: color-mix(in srgb, var(--c-accent) 75%, #fff); font-weight: 700; text-underline-offset: 2px; white-space: nowrap; }
 
 .offer { padding-block: var(--space-section); background: var(--c-surface); }
 .offer__card {

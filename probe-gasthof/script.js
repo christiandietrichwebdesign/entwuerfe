@@ -19,7 +19,23 @@
     highlightToday();
     initOpenStatus();
     initDemoPill();
+    initGalerieVorladen();
   });
+
+  /* ---- Galerie: Bilder laden, bevor man hinwischt ------------------------ */
+  // In der waagrechten Wisch-Galerie lädt der Browser „lazy“-Bilder erst, wenn sie
+  // seitlich ins Bild kommen – beim Wischen wären sie kurz leer. Kommt die Galerie in
+  // die Nähe, werden alle Bilder auf einmal geladen.
+  function initGalerieVorladen() {
+    var g = document.querySelector(".gallery");
+    if (!g || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      g.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = "eager"; });
+      io.disconnect();
+    }, { rootMargin: "800px 0px" });
+    io.observe(g);
+  }
 
   /* ---- Header: fester Hintergrund nach dem Scrollen --------------------- */
   function initHeaderScroll() {
@@ -181,10 +197,19 @@
     var pill = document.querySelector("[data-demo-pill]");
     if (!pill) return;
     var hero = document.querySelector(".hero"), offer = document.getElementById("angebot");
+    var ende = document.getElementById("reservieren");
     if (!("IntersectionObserver" in window) || !hero) { pill.classList.add("is-shown"); return; }
-    var heroSichtbar = true, angebotSichtbar = false;
-    var update = function () { pill.classList.toggle("is-shown", !heroSichtbar && !angebotSichtbar); };
+    // Sichtbar nach dem Hero – aber nicht beim Runterscrollen (sonst liegt sie beim Lesen
+    // auf dem Text, im Emulator gesehen), sondern beim Hochscrollen und am Seitenende.
+    var heroSichtbar = true, angebotSichtbar = false, amEnde = false, runter = false, letzteY = window.scrollY;
+    var update = function () { pill.classList.toggle("is-shown", !heroSichtbar && !angebotSichtbar && (!runter || amEnde)); };
     new IntersectionObserver(function (e) { heroSichtbar = e[0].isIntersecting; update(); }, { threshold: 0.2 }).observe(hero);
     if (offer) new IntersectionObserver(function (e) { angebotSichtbar = e[0].isIntersecting; update(); }).observe(offer);
+    if (ende) new IntersectionObserver(function (e) { amEnde = e[0].isIntersecting || e[0].boundingClientRect.top < 0; update(); }).observe(ende);
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY;
+      if (Math.abs(y - letzteY) < 12) return;
+      runter = y > letzteY; letzteY = y; update();
+    }, { passive: true });
   }
 })();
